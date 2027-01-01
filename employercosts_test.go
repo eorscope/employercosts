@@ -114,13 +114,13 @@ func TestContributions(t *testing.T) {
 			}
 		}
 	}
-	// 544 since the 2026-10-12 export: South Korea gained a minimum_wage line, outside the total (543 since 2026-10-11: Canada CPP2)
-	if total != 544 {
-		t.Errorf("contribution lines: got %d, want 544", total)
+	// 553 since the 2027-01-01 export (544 since 2026-10-12, 543 since 2026-10-11)
+	if total != 553 {
+		t.Errorf("contribution lines: got %d, want 553", total)
 	}
-	// Mexico: 9 lines on the integrated base (SBC), 1 on the state payroll-tax base; since the 2026-10-11 export the
-	// statutory holiday payments sit in the contribution base: Netherlands 1.08 (4 lines), Sweden 1.009 (7 lines)
-	if len(factored) != 4 || factored[1.049315] != 9 || factored[1.049867] != 1 || factored[1.08] != 4 || factored[1.009] != 7 {
+	// Mexico: 11 lines on the integrated base (SBC), 1 on the state payroll-tax base; since the 2026-10-11 export the
+	// statutory holiday payments sit in the contribution base: Netherlands 1.08 (5 lines since the childcare surcharge of the 2027-01-01 export), Sweden 1.009 (7 lines)
+	if len(factored) != 4 || factored[1.049315] != 11 || factored[1.049867] != 1 || factored[1.08] != 5 || factored[1.009] != 7 {
 		t.Errorf("lines with a base_factor other than 1: %v", factored)
 	}
 	if Contributions("xx") != nil {
